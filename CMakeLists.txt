@@ -14,6 +14,9 @@ FetchContent_MakeAvailable(asio)
 
 find_package(SDL2 REQUIRED)
 
+set(SDL_STATIC ON)
+set(SDL_SHARED OFF)
+
 add_executable(KeySender main.cpp comm.cpp)
 
 target_compile_definitions(KeySender PRIVATE ASIO_STANDALONE)
@@ -21,8 +24,9 @@ target_compile_definitions(KeySender PRIVATE ASIO_STANDALONE)
 target_include_directories(KeySender PRIVATE build/_deps/asio-src/asio/include)
 
 target_link_libraries(KeySender PRIVATE 
+    SDL2::SDL2-static
     SDL2::SDL2main
-    SDL2::SDL2
+    -static
 )
 
 if(WIN32)
